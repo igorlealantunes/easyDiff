@@ -23,16 +23,14 @@ When an agent makes changes over several passes, it’s easy to lose track of wh
 
 ### Benchmarks
 
-EasyDiff 0.1.1 on an Apple M5 Pro, reviewing uncommitted diffs in a synthetic PHP repository with 2.04 million lines across 5,000 files. Each row summarizes three runs.
+Three runs per diff size on an Apple M5 Pro using a 2.04-million-line benchmark repository.
 
-| Changed lines | Files changed | First diff | Idle CPU / memory | Review CPU / memory | Peak review memory |
+| Changed lines | Files changed | Time to first diff | Idle CPU / memory | Review CPU / memory | Peak review memory |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1,000 | 10 | 1.74 s | 0.002 cores / 389 MiB | 0.32 cores / 546 MiB | 616 MiB |
 | 50,000 | 500 | 1.23 s | 0.004 cores / 339 MiB | 0.42 cores / 557 MiB | 626 MiB |
 | 100,000 | 1,000 | 2.23 s | 0.002 cores / 465 MiB | 0.63 cores / 701 MiB | 805 MiB |
 | 200,000 | 2,000 | 2.13 s | 0.002 cores / 669 MiB | 1.00 core / 881 MiB | 979 MiB |
-
-First diff is the time from launch to the first highlighted change. Idle is an eight-second sample after a three-second settling period. Review is a 12-second pass through eight files. CPU is average logical cores used. Memory includes EasyDiff and its WebKit processes.
 
 ## Install on macOS
 
