@@ -4,9 +4,9 @@ EasyDiff is a fast, resource-efficient macOS app for reviewing local Git changes
 
 ## Watch the walkthrough
 
-[![EasyDiff walkthrough showing the PHP file tree, controller and test diffs, and six comments copied into one Markdown review](docs/media/easydiff-walkthrough.gif)](docs/media/easydiff-walkthrough.mp4)
+![EasyDiff walkthrough showing the PHP file tree, controller and test diffs, and six comments copied into one Markdown review](docs/media/easydiff-walkthrough.gif)
 
-The sample branch changes 6,623 PHP lines across three commits. [Open the 72-second MP4](docs/media/easydiff-walkthrough.mp4).
+The sample branch changes 6,623 PHP lines across three commits.
 
 ## Built for large codebases
 
