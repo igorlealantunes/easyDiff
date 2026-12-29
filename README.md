@@ -1,6 +1,12 @@
 # EasyDiff
 
-Review edits in a local Git repository, one step at a time. Leave inline comments and copy your review as Markdown.
+EasyDiff is a fast, resource-efficient macOS app for reviewing local Git changes, one step at a time. It’s built to stay responsive in very large codebases. Leave inline comments and copy your review as Markdown.
+
+## Built for large codebases
+
+- **Rust and Tauri** keep repository work off the UI thread. EasyDiff reuses Git processes and caches working trees to avoid repeating work, while Tauri uses the system webview.
+- **`@pierre/diffs` and `@pierre/highlights`** render a small window of each large diff at a time and run WebAssembly syntax highlighting in background workers.
+- **React and Zustand** let components subscribe to just the state they need, reducing unnecessary re-renders. The **CodeMirror** settings editor loads when you open it.
 
 ## Install on macOS
 
