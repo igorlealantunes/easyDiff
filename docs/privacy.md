@@ -12,4 +12,4 @@ Settings, comments, approvals, the last repository path, and session metadata ar
 
 ## Audio
 
-The microphone is used only during dictation. Speech recognition requires an on-device language model and never falls back to network recognition. EasyDiff does not save audio recordings. Dictated text is handled like typed text and is persisted if you save the comment.
+The desktop app uses the microphone only during dictation. Speech recognition requires an on-device language model and never falls back to network recognition. The development preview uses sample data and has no dictation. EasyDiff does not save audio recordings. Dictated text is handled like typed text and is persisted if you save the comment.
