@@ -1,6 +1,6 @@
 [package]
 name = "easydiff"
-version = "0.1.0"
+version = "0.1.1"
 description = "Review code changes made by AI coding agents"
 edition = "2024"
 license = "MIT"
