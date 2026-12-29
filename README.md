@@ -2,6 +2,12 @@
 
 EasyDiff is a fast, resource-efficient macOS app for reviewing local Git changes, one step at a time. It’s built to stay responsive in very large codebases. Leave inline comments and copy your review as Markdown.
 
+## Watch the walkthrough
+
+[![Play the EasyDiff walkthrough showing the PHP file tree, controller and test diffs, and six comments copied into one Markdown review](docs/media/easydiff-walkthrough.png)](docs/media/easydiff-walkthrough.mp4)
+
+The sample branch changes 6,623 PHP lines across three commits. [Open the 72-second MP4](docs/media/easydiff-walkthrough.mp4).
+
 ## Built for large codebases
 
 - **Rust and Tauri** keep repository work off the UI thread. EasyDiff reuses Git processes and caches working trees to avoid repeating work, while Tauri uses the system webview.
