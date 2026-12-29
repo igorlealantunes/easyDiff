@@ -1,0 +1,46 @@
+[package]
+name = "easydiff"
+version = "0.1.0"
+description = "Review code changes made by AI coding agents"
+edition = "2024"
+license = "MIT"
+
+# Capitalised so the Dock and app switcher say "EasyDiff" in dev too, where
+# the binary runs without an app bundle.
+[[bin]]
+name = "EasyDiff"
+path = "src/main.rs"
+
+[lib]
+name = "easydiff_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+anyhow = "1"
+notify = "8"
+notify-debouncer-full = "0.5"
+indexmap = { version = "2", features = ["serde"] }
+tempfile = "3"
+
+# Native macOS speech recognition for dictation (same objc2 version Tauri already uses).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSError", "NSLocale", "NSString", "NSNotification", "NSOperation", "block2", "std"] }
+block2 = "0.6"
+objc2-speech = { version = "0.3", default-features = false, features = ["std", "block2", "objc2-avf-audio", "SFSpeechRecognizer", "SFSpeechRecognitionRequest", "SFSpeechRecognitionTask", "SFSpeechRecognitionResult", "SFTranscription"] }
+objc2-avf-audio = { version = "0.3", default-features = false, features = ["std", "block2", "AVAudioEngine", "AVAudioNode", "AVAudioIONode", "AVAudioMixing", "AVAudioFormat", "AVAudioBuffer", "AVAudioTypes", "AVAudioTime"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

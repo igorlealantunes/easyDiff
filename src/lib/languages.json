@@ -1,0 +1,124 @@
+{
+  "extension_groups": {
+    "PHP": ["php"],
+    "JS/TS": ["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts", "vue", "svelte"],
+    "Python": ["py", "pyi", "pyx"],
+    "Go": ["go"],
+    "Rust": ["rs"],
+    "Java": ["java"],
+    "Kotlin": ["kt", "kts"],
+    "C#": ["cs", "csx", "razor", "cshtml"],
+    "C/C++": ["c", "h", "cc", "cpp", "cxx", "hh", "hpp", "hxx", "ino", "m", "mm"],
+    "Ruby": ["rb", "rake", "erb", "gemspec"],
+    "Swift": ["swift"],
+    "Dart": ["dart"],
+    "Shell": ["sh", "bash", "zsh", "fish", "ps1"],
+    "SQL": ["sql"],
+    "Styles": ["css", "scss", "sass", "less"],
+    "Config": ["json", "yaml", "yml", "toml", "ini", "xml", "gradle", "csproj", "sln", "lock"],
+    "Docs": ["md", "mdx", "txt", "rst"]
+  },
+  "subgroups": {
+    "PHP": {
+      "Migrations": ["**/migrations/**"],
+      "Models": ["**/Models/**", "**/Eloquent/**"],
+      "Controllers": ["**/Controllers/**"],
+      "Requests": ["**/Requests/**"],
+      "Resources": ["**/Resources/**"],
+      "Routes": ["**/routes/**", "routes_*.php"],
+      "Commands": ["**/Console/**"],
+      "Views": ["*.blade.php"],
+      "Factories": ["**/factories/**", "**/seeders/**"],
+      "Other": [],
+      "Tests": ["**/tests/**", "*Test.php"]
+    },
+    "JS/TS": {
+      "Routes": ["**/routes/**", "**/pages/**", "**/app/**/page.*", "**/app/**/route.*", "*Router.*"],
+      "Components": ["**/components/**", "**/containers/**", "*.vue", "*.svelte"],
+      "Hooks": ["**/hooks/**", "use[A-Z]*.*"],
+      "Styles": ["*Styles.*", "*.styles.*"],
+      "Generated": ["**/__generated__/**", "*.generated.*", "*.d.ts"],
+      "Other": [],
+      "Tests": ["**/__tests__/**", "**/test/**", "**/tests/**", "*.test.*", "*.spec.*", "*.cy.*"]
+    },
+    "Python": {
+      "Migrations": ["**/migrations/**", "**/alembic/versions/**"],
+      "Models": ["models.py", "**/models/**", "schemas.py", "**/schemas/**"],
+      "Routes": ["urls.py", "routes.py", "**/routes/**", "**/routers/**", "**/api/**"],
+      "Views": ["views.py", "**/views/**", "**/templates/**"],
+      "Other": [],
+      "Tests": ["**/tests/**", "**/test/**", "test_*.py", "*_test.py", "conftest.py"]
+    },
+    "Go": {
+      "Handlers": ["**/handlers/**", "**/handler/**", "*_handler.go", "**/api/**"],
+      "Models": ["**/models/**", "**/model/**", "**/domain/**"],
+      "Commands": ["**/cmd/**"],
+      "Generated": ["*.pb.go", "*_gen.go", "*.gen.go", "zz_generated*", "**/mocks/**"],
+      "Other": [],
+      "Tests": ["*_test.go", "**/testdata/**"]
+    },
+    "Rust": {
+      "Build": ["build.rs"],
+      "Binaries": ["**/src/bin/**", "main.rs"],
+      "Examples": ["**/examples/**", "**/benches/**"],
+      "Other": [],
+      "Tests": ["**/tests/**", "tests.rs", "*_test.rs", "*_tests.rs"]
+    },
+    "Java": {
+      "Controllers": ["*Controller.java", "**/controller/**", "**/controllers/**", "*Resource.java"],
+      "Services": ["*Service.java", "*ServiceImpl.java", "**/service/**", "**/services/**"],
+      "Repositories": ["*Repository.java", "*Dao.java", "**/repository/**"],
+      "Models": ["**/model/**", "**/models/**", "**/entity/**", "**/domain/**", "*Entity.java", "*Dto.java"],
+      "Migrations": ["**/db/migration/**", "**/migrations/**"],
+      "Other": [],
+      "Tests": ["**/src/test/**", "*Test.java", "*Tests.java", "*IT.java"]
+    },
+    "Kotlin": {
+      "Controllers": ["*Controller.kt", "**/controller/**", "**/controllers/**"],
+      "Services": ["*Service.kt", "**/service/**", "**/services/**"],
+      "Repositories": ["*Repository.kt", "*Dao.kt", "**/repository/**"],
+      "Models": ["**/model/**", "**/models/**", "**/entity/**", "**/domain/**"],
+      "UI": ["**/ui/**", "*Screen.kt", "*Activity.kt", "*Fragment.kt", "*ViewModel.kt"],
+      "Other": [],
+      "Tests": ["**/src/test/**", "**/src/androidTest/**", "*Test.kt", "*Tests.kt"]
+    },
+    "C#": {
+      "Controllers": ["*Controller.cs", "**/Controllers/**"],
+      "Services": ["*Service.cs", "**/Services/**"],
+      "Models": ["**/Models/**", "**/Entities/**", "**/Domain/**", "*Dto.cs"],
+      "Migrations": ["**/Migrations/**"],
+      "Views": ["*.razor", "*.cshtml", "**/Views/**", "**/Pages/**"],
+      "Generated": ["*.Designer.cs", "*.g.cs", "*.g.i.cs", "**/obj/**"],
+      "Other": [],
+      "Tests": ["*Tests.cs", "*Test.cs", "**/*.Tests/**", "**/*.Test/**", "**/tests/**", "**/test/**"]
+    },
+    "C/C++": {
+      "Headers": ["*.h", "*.hh", "*.hpp", "*.hxx"],
+      "Other": [],
+      "Tests": ["**/tests/**", "**/test/**", "*_test.*", "*_tests.*", "*_unittest.*", "test_*.*"]
+    },
+    "Ruby": {
+      "Migrations": ["**/db/migrate/**"],
+      "Models": ["**/app/models/**"],
+      "Controllers": ["**/app/controllers/**"],
+      "Views": ["**/app/views/**", "*.erb"],
+      "Jobs": ["**/app/jobs/**", "**/app/workers/**"],
+      "Routes": ["**/config/routes.rb", "**/config/routes/**"],
+      "Other": [],
+      "Tests": ["**/spec/**", "**/test/**", "*_spec.rb", "*_test.rb"]
+    },
+    "Swift": {
+      "Views": ["*View.swift", "**/Views/**", "*ViewController.swift"],
+      "Models": ["**/Models/**", "**/Model/**"],
+      "Other": [],
+      "Tests": ["**/*Tests/**", "*Tests.swift", "*Test.swift"]
+    },
+    "Dart": {
+      "Widgets": ["**/widgets/**", "**/screens/**", "**/pages/**"],
+      "Models": ["**/models/**"],
+      "Generated": ["*.g.dart", "*.freezed.dart"],
+      "Other": [],
+      "Tests": ["**/test/**", "**/integration_test/**", "*_test.dart"]
+    }
+  }
+}

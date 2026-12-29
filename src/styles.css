@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme='dark'] {
+  --bg: #181818;            /* app, file headers, normal rows, normal gutter */
+  --surface: #2d2d2d;       /* mode pill, buttons, inputs */
+  --surface-hover: #383838;
+  --collapsed-bg: #2f2f2f;  /* "N unmodified lines" bar */
+  --border: #2b2b2b;
+  --text: #e6e6e6;
+  --text-muted: #a0a0a0;    /* line numbers, folder part of paths */
+  --hover: #232323;
+  --popover: #222222;
+  --popover-hover: #2a2a2a;
+  --chip: #3a3a3a;
+  --input-border: #3a3a3a;
+  --input-focus: #555555;
+  --card: #202020;
+  --card-border: #333333;
+  --subtle: #1c1c1c;
+  --warn: #e8a25c;
+  --scroll-thumb: #3a3a3a;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  --del-row: #37201c;  --del-gutter: #25140f;  --del-accent: #e75248;  --del-count: #cf4d44;  --del-word: rgb(231 82 72 / 0.22);
+  --add-row: #233125;  --add-gutter: #162018;  --add-accent: #6bc67f;  --add-word: rgb(107 198 127 / 0.22);
+  --selection: rgb(120 150 255 / 0.16);  --selection-number: rgb(120 150 255 / 0.28);
+  --same-term: rgb(120 150 255 / 0.32);  --search-hit: rgb(232 162 92 / 0.42);
+  --syn-key: #a98bff;  --syn-string: #9fd08a;  --syn-number: #e8a25c;  --syn-literal: #f0656f;
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --surface: #f0f0f0;
+  --surface-hover: #e6e6e6;
+  --collapsed-bg: #f3f4f6;
+  --border: #e5e5e5;
+  --text: #1f2328;
+  --text-muted: #6e7781;
+  --hover: #f5f5f5;
+  --popover: #ffffff;
+  --popover-hover: #f2f2f2;
+  --chip: #e5e7eb;
+  --input-border: #d0d7de;
+  --input-focus: #8c959f;
+  --card: #fafafa;
+  --card-border: #e1e4e8;
+  --subtle: #f8f8f8;
+  --warn: #b35900;
+  --scroll-thumb: #d0d0d0;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+
+  --del-row: #ffebe9;  --del-gutter: #ffd7d5;  --del-accent: #cf222e;  --del-count: #cf222e;  --del-word: rgb(255 129 130 / 0.4);
+  --add-row: #e6ffec;  --add-gutter: #ccffd8;  --add-accent: #1a7f37;  --add-word: rgb(74 194 107 / 0.35);
+  --selection: rgb(84 174 255 / 0.18);  --selection-number: rgb(84 174 255 / 0.32);
+  --same-term: rgb(84 174 255 / 0.34);  --search-hit: rgb(255 196 0 / 0.5);
+  --syn-key: #8250df;  --syn-string: #0a3069;  --syn-number: #953800;  --syn-literal: #cf222e;
+
+  color-scheme: light;
+}
+
+:root {
+  --code-font: "SF Mono", Menlo, monospace;
+
+  /* Diff styles */
+  --diffs-font-family: var(--code-font);
+  /* 12px code on 21.6px rows. Must match LINE_HEIGHT. */
+  --diffs-font-size: 12px;
+  --diffs-line-height: 21.6px;
+  --diffs-header-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --diffs-dark-bg: var(--bg);
+  --diffs-light-bg: var(--bg);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-collapsed: var(--collapsed-bg);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-add: var(--add-accent);
+  --color-add-row: var(--add-row);
+  --color-del: var(--del-accent);
+  --color-del-count: var(--del-count);
+  --color-hover: var(--hover);
+  --color-popover: var(--popover);
+  --color-popover-hover: var(--popover-hover);
+  --color-chip: var(--chip);
+  --color-input-border: var(--input-border);
+  --color-input-focus: var(--input-focus);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-subtle: var(--subtle);
+  --color-warn: var(--warn);
+}
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "SF Mono", Menlo, monospace;
+
+  --default-transition-duration: 120ms;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Dark text on a light background looks thin with grayscale antialiasing;
+   the default rendering gives code its full weight. */
+:root[data-theme='light'] #root {
+  -webkit-font-smoothing: auto;
+}
+
+/* While a panel is being resized, keep the cursor and don't hover anything. */
+.resizing,
+.resizing * {
+  cursor: col-resize !important;
+}
+
+textarea,
+input,
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 6px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+button {
+  cursor: default;
+}
+
+.popover {
+  box-shadow: var(--shadow), 0 0 0 1px var(--border);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.toast {
+  animation: toast-in 160ms ease-out;
+}
+
+/* Keyboard focus only: no ring after a mouse click. */
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Recording: a small dot that breathes. */
+@keyframes rec-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.rec-dot {
+  animation: rec-blink 1.2s ease-in-out infinite;
+}
