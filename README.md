@@ -1,12 +1,19 @@
 # EasyDiff
 
-EasyDiff is a fast, resource-efficient macOS app for reviewing local Git changes, one step at a time. It’s built to stay responsive in very large codebases. Leave inline comments and copy your review as Markdown.
+AI agents can write code faster than you can review it. EasyDiff is a fast, lightweight macOS app with a clean interface for reviewing local Git changes, even in large codebases. Work through changes one step at a time to keep the details manageable, understand what you ship, and avoid the vibe coding trap.
 
 ## Watch the walkthrough
 
 ![EasyDiff walkthrough showing the PHP file tree, controller and test diffs, and six comments copied into one Markdown review](docs/media/easydiff-walkthrough.gif)
 
-The sample branch changes 6,623 PHP lines across three commits.
+## Suggested workflow
+
+When an agent makes changes over several passes, it’s easy to lose track of what changed between reviews. **Steps** groups recent edits so you can review each round on its own.
+
+1. Make a change with an AI agent, such as Claude Code.
+2. Use **Uncommitted** for small or one-off changes, or **Steps** to review larger changes one step at a time.
+3. Read the diff and leave comments by typing or using built-in voice dictation. Use **Copy review** to copy them all at once.
+4. Paste the review back into your AI agent and repeat until the code looks right.
 
 ## Built for large codebases
 
