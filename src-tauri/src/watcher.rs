@@ -24,7 +24,7 @@ use crate::git::Git;
 use crate::snapshots::{self, Snapshot, SnapshotSource};
 use anyhow::{Result, bail};
 use notify_debouncer_full::notify::{EventKind, RecursiveMode};
-use notify_debouncer_full::{DebounceEventResult, NoCache, new_debouncer_opt};
+use notify_debouncer_full::{Config as DebouncerConfig, DebounceEventResult, NoCache, new_debouncer_opt};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, RecvTimeoutError};
@@ -67,7 +67,8 @@ pub struct WatcherHandle {
 type Debouncer = notify_debouncer_full::Debouncer<notify_debouncer_full::notify::RecommendedWatcher, NoCache>;
 
 fn debouncer(tx: mpsc::Sender<DebounceEventResult>) -> notify_debouncer_full::notify::Result<Debouncer> {
-    new_debouncer_opt(BATCH, None, tx, NoCache, notify_debouncer_full::notify::Config::default())
+    let config = DebouncerConfig::default().with_timeout(BATCH);
+    new_debouncer_opt(config, tx, NoCache)
 }
 
 #[derive(Debug, Default, PartialEq)]
