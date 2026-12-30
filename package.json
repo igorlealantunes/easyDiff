@@ -22,14 +22,14 @@
     "@codemirror/language": "^6.13.1",
     "@codemirror/lint": "^6.9.8",
     "@codemirror/state": "^6.7.6",
-    "@codemirror/view": "^6.44.2",
+    "@codemirror/view": "^6.44.5",
     "@lezer/highlight": "^1.2.5",
-    "@pierre/diffs": "^1.7.2",
-    "@pierre/highlights": "^0.6.0",
+    "@pierre/diffs": "^1.7.3",
+    "@pierre/highlights": "^0.7.0",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-clipboard-manager": "^2",
     "@tauri-apps/plugin-dialog": "^2",
-    "lucide-react": "^1.88.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "zustand": "^5"
@@ -37,11 +37,11 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4",
     "@tauri-apps/cli": "^2",
-    "@types/react": "^19.1.8",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.1.6",
-    "@vitejs/plugin-react": "^6.0.2",
+    "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4",
-    "typescript": "~6.0.3",
-    "vite": "^8.0.16"
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6"
   }
 }
