@@ -1,10 +1,21 @@
 import { Mic, Square } from 'lucide-react';
 import { useEffect, useState, type RefObject } from 'react';
+import { isMac } from '../lib/platform';
 import { startVoice, stopVoice, useVoice } from '../lib/voice';
 import { useStore } from '../state/store';
 
-/** Dictate into a textarea with the OS's speech recognition. Click again (or Esc) to stop. */
-export function MicButton({ target, className = '' }: { target: RefObject<HTMLTextAreaElement | null>; className?: string }) {
+interface Props {
+  target: RefObject<HTMLTextAreaElement | null>;
+  className?: string;
+}
+
+/** Dictate into a textarea with the OS's speech recognition. Only macOS has it. */
+export function MicButton(props: Props) {
+  return isMac ? <Dictate {...props} /> : null;
+}
+
+/** Click again (or Esc) to stop. */
+function Dictate({ target, className = '' }: Props) {
   const active = useVoice((s) => s.active);
   const error = useVoice((s) => s.error);
   const showToast = useStore((s) => s.showToast);

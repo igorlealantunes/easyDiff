@@ -7,6 +7,7 @@
 
 use serde::Serialize;
 
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 #[derive(Debug, Clone, Serialize, Default)]
 pub struct DictationEvent {
     pub text: Option<String>,

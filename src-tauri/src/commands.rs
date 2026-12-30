@@ -471,8 +471,15 @@ pub async fn reload_settings(state: tauri::State<'_, AppState>) -> CmdResult<Set
     blocking(move || store.reload_settings().map_err(|e| anyhow!(e))).await
 }
 
-fn open_bin() -> &'static str {
-    if cfg!(target_os = "macos") { "/usr/bin/open" } else { "open" }
+/// Command that opens a file in the user's default text editor.
+fn text_editor() -> std::process::Command {
+    if cfg!(target_os = "macos") {
+        let mut cmd = std::process::Command::new("/usr/bin/open");
+        cmd.args(["-t", "--"]);
+        cmd
+    } else {
+        std::process::Command::new("xdg-open")
+    }
 }
 
 /// Open settings.json in the default text editor.
@@ -484,7 +491,7 @@ pub async fn open_settings_file(state: tauri::State<'_, AppState>) -> CmdResult<
         if !path.exists() {
             state.store.save_settings_text(&state.store.settings_text()).map_err(|e| anyhow!(e))?;
         }
-        let status = std::process::Command::new(open_bin()).args(["-t", "--"]).arg(&path).status()?;
+        let status = text_editor().arg(&path).status()?;
         if status.success() { Ok(()) } else { Err(anyhow!("couldn't open {}", path.display())) }
     })
     .await

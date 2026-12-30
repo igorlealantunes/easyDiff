@@ -6,4 +6,4 @@ The local backend lives in `src-tauri/src/`. `git.rs` runs repository commands, 
 
 `store.rs` owns persistent settings, comments, approvals, and capture metadata. Changes are written as complete files. Comments are anchored to lines and can be reattached when nearby edits shift their positions.
 
-`dictation.rs` handles microphone sessions and on-device transcription. The frontend receives text and status events. Review export is clipboard-based.
+`dictation.rs` handles microphone sessions and on-device transcription on macOS. The frontend receives text and status events. Review export is clipboard-based.

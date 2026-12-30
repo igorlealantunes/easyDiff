@@ -1,5 +1,6 @@
 import { Check, FolderOpen, Info, MessageSquare, Moon, Settings2, Sun } from 'lucide-react';
 import { useState } from 'react';
+import { shortcut } from '../lib/platform';
 import { AboutDialog } from './AboutDialog';
 import { stepApproval } from '../lib/steps';
 import { useStore } from '../state/store';
@@ -41,7 +42,7 @@ export function TopBar({ commentCount, onToggleReview, reviewOpen }: { commentCo
       <IconButton title={theme === 'dark' ? 'Light mode' : 'Dark mode'} onClick={() => void updateSettings({ theme: theme === 'dark' ? 'light' : 'dark' })}>
         {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
       </IconButton>
-      <IconButton title="Settings (⌘,)" onClick={() => openSettings(true)}>
+      <IconButton title={`Settings (${shortcut('⌘,')})`} onClick={() => openSettings(true)}>
         <Settings2 size={15} />
       </IconButton>
       <IconButton title="About EasyDiff" onClick={() => setAboutOpen(true)}>

@@ -1,5 +1,6 @@
 import { ChevronsDownUp, ChevronsUpDown, TextSearch, X } from 'lucide-react';
 import { useMemo } from 'react';
+import { shortcut } from '../lib/platform';
 import { chipKeyFor, extChips, focusedGroup, subChips, subgroupRules, type ExtChip } from '../lib/settings';
 import { useStore } from '../state/store';
 
@@ -33,8 +34,8 @@ export function DiffToolbar({ shown }: { shown: number }) {
                   onClick={(e) => toggleExt(c.key, !(e.metaKey || e.ctrlKey))}
                   title={
                     c.key in groups
-                      ? `${groups[c.key].map((x) => `.${x}`).join(' ')}. Click: only these. ⌘-click: add to the selection.`
-                      : 'Click: only these. ⌘-click: add to the selection. Group extensions in settings (⌘,).'
+                      ? `${groups[c.key].map((x) => `.${x}`).join(' ')}. Click: only these. ${shortcut('⌘')}-click: add to the selection.`
+                      : `Click: only these. ${shortcut('⌘')}-click: add to the selection. Group extensions in settings (${shortcut('⌘,')}).`
                   }
                 />
               ))}
@@ -64,7 +65,7 @@ function SearchBox() {
   return (
     <label
       className="flex h-7 w-60 shrink-0 items-center gap-1.5 rounded-md bg-surface pl-2 pr-1 text-muted focus-within:ring-1 focus-within:ring-input-focus"
-      title="Files whose changed lines contain this text (⌘F). Lowercase ignores case; any capital makes it exact."
+      title={`Files whose changed lines contain this text (${shortcut('⌘F')}). Lowercase ignores case; any capital makes it exact.`}
     >
       <TextSearch size={14} className="shrink-0" />
       <input
@@ -127,8 +128,8 @@ function SubgroupBar() {
           onClick={(e) => toggleSub(c.key, !(e.metaKey || e.ctrlKey))}
           title={
             rules![c.key]?.length
-              ? `${rules![c.key].join('  ')}. Click: only these. ⌘-click: add to the selection. Edit in settings (⌘,).`
-              : `${group} files no subgroup matches. Click: only these. ⌘-click: add to the selection.`
+              ? `${rules![c.key].join('  ')}. Click: only these. ${shortcut('⌘')}-click: add to the selection. Edit in settings (${shortcut('⌘,')}).`
+              : `${group} files no subgroup matches. Click: only these. ${shortcut('⌘')}-click: add to the selection.`
           }
         />
       ))}

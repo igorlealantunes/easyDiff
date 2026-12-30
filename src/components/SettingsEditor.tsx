@@ -1,6 +1,7 @@
 import { CircleAlert, CircleCheck, ExternalLink, RotateCcw, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { getApi, isTauri } from '../api/tauri';
+import { shortcut } from '../lib/platform';
 import { useStore } from '../state/store';
 import { JsonEditor } from './JsonEditor';
 
@@ -127,7 +128,7 @@ export function SettingsEditor() {
 
         <div className={`flex items-start gap-2 px-4 py-2 text-[12.5px] ${error ? 'text-del' : 'text-muted'}`}>
           {error ? <CircleAlert size={14} className="mt-0.5 shrink-0" /> : <CircleCheck size={14} className="mt-0.5 shrink-0 text-add" />}
-          <span className="min-w-0 flex-1 break-words">{error ?? (dirty ? 'Valid. ⌘S to save.' : 'Valid.')}</span>
+          <span className="min-w-0 flex-1 break-words">{error ?? (dirty ? `Valid. ${shortcut('⌘S')} to save.` : 'Valid.')}</span>
         </div>
 
         <details className="max-h-[35%] shrink-0 overflow-y-auto border-t border-border px-4 py-2 text-[12px] text-muted">
@@ -158,7 +159,7 @@ export function SettingsEditor() {
             disabled={!!error || !dirty}
             className="h-8 rounded-lg bg-text px-3.5 text-[13px] font-medium text-bg transition-opacity disabled:opacity-40"
           >
-            Save <kbd className="ml-1 text-[11px] opacity-60">⌘S</kbd>
+            Save <kbd className="ml-1 text-[11px] opacity-60">{shortcut('⌘S')}</kbd>
           </button>
         </div>
       </div>

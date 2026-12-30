@@ -3,6 +3,7 @@ import { Pencil, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Comment, Side } from '../api/tauri';
 import { anchor, isFileComment, isOverallComment, sideText, type Anchored } from '../lib/anchors';
+import { shortcut } from '../lib/platform';
 import { contentsKey, isReady, useStore } from '../state/store';
 import type { FileDecorations } from './DiffStream';
 import { MicButton } from './MicButton';
@@ -63,7 +64,7 @@ export function CommentEditor({ initial = '', label, onSave, onCancel }: { initi
           disabled={!body.trim()}
           className="rounded-md bg-text px-2.5 py-1 text-[12.5px] font-medium text-bg transition-opacity disabled:opacity-40"
         >
-          Comment <kbd className="ml-1 text-[11px] opacity-60">⌘↵</kbd>
+          Comment <kbd className="ml-1 text-[11px] opacity-60">{shortcut('⌘↵')}</kbd>
         </button>
       </div>
     </div>
