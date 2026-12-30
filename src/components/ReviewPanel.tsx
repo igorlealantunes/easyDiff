@@ -2,6 +2,7 @@ import { ClipboardCopy, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isOverallComment, type Anchored } from '../lib/anchors';
 import { splitPath } from '../lib/format';
+import { shortcut } from '../lib/platform';
 import { useStore } from '../state/store';
 import { MicButton } from './MicButton';
 import { ResizeHandle, usePanelWidth } from './ResizeHandle';
@@ -101,7 +102,7 @@ export function ReviewPanel({ anchored }: { anchored: Map<string, Anchored[]> })
           disabled={total === 0 && !hasOverall}
           className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg bg-text text-[13px] font-medium text-bg transition-opacity disabled:opacity-40"
         >
-          <ClipboardCopy size={14} /> Copy review <kbd className="text-[11px] opacity-60">⌘⇧C</kbd>
+          <ClipboardCopy size={14} /> Copy review <kbd className="text-[11px] opacity-60">{shortcut('⌘⇧C')}</kbd>
         </button>
         <button
           onClick={() => {

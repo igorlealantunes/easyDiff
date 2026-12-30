@@ -9,6 +9,7 @@
 //!   (explicit turn boundary from agent hooks) and `index` / `HEAD` /
 //!   `refs/heads` / `packed-refs` (refresh-only, so Staged and branch views,
 //!   the current branch and the branch list update live).
+//! - Ignores reads (reported on Linux only).
 //! - Drops gitignored paths (`git check-ignore`), so build output doesn't
 //!   trigger refreshes or snapshots.
 //! - Captures: after a short quiet period (1.5 s) take a small snapshot, at
@@ -22,7 +23,7 @@ use crate::commands::AppState;
 use crate::git::Git;
 use crate::snapshots::{self, Snapshot, SnapshotSource};
 use anyhow::{Result, bail};
-use notify_debouncer_full::notify::RecursiveMode;
+use notify_debouncer_full::notify::{EventKind, RecursiveMode};
 use notify_debouncer_full::{DebounceEventResult, NoCache, new_debouncer_opt};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -257,7 +258,10 @@ where
             match rx.recv_timeout(timeout) {
                 Ok(Ok(events)) => {
                     let rescan = events.iter().any(|e| e.event.need_rescan());
-                    let mut c = classify(events.into_iter().flat_map(|e| e.event.paths), &git_dir, &common_dir);
+                    // Linux also reports files being opened and closed. Our own diffs read
+                    // files, so counting those would make every refresh trigger another.
+                    let changes = events.into_iter().filter(|e| !matches!(e.event.kind, EventKind::Access(_)));
+                    let mut c = classify(changes.flat_map(|e| e.event.paths), &git_dir, &common_dir);
                     if c.git_meta {
                         let sig = meta_signature(&git_dir, &common_dir);
                         c.git_meta = sig != meta_sig;
@@ -499,11 +503,30 @@ mod tests {
             false
         };
         let index = git.git_path("index").unwrap();
-        let st = std::process::Command::new("xattr").args(["-w", "dev.easydiff.test", "1"]).arg(&index).status().unwrap();
-        assert!(st.success());
-        assert!(!meta_within(Duration::from_millis(1500)), "xattr change reported as a git change");
+        let (cmd, args): (_, &[&str]) =
+            if cfg!(target_os = "macos") { ("xattr", &["-w", "dev.easydiff.test", "1"]) } else { ("chmod", &["600"]) };
+        assert!(std::process::Command::new(cmd).args(args).arg(&index).status().unwrap().success());
+        assert!(!meta_within(Duration::from_millis(1500)), "metadata change reported as a git change");
         crate::diff::tests::sh(tmp.path(), &["branch", "qa-new-branch"]);
         assert!(meta_within(Duration::from_secs(5)), "new branch not reported");
+    }
+
+    #[test]
+    fn reading_files_is_not_a_change() {
+        use crate::commands::RepoState;
+        use crate::store::Store;
+        let (tmp, git) = crate::diff::tests::fixture();
+        let data = tempfile::tempdir().unwrap();
+        let state = AppState::new(Store::new(data.path().to_path_buf()).unwrap());
+        *state.repo.lock().unwrap() = Some(RepoState { git: git.clone(), session: Default::default(), _watcher: None });
+        let (tx, rx) = mpsc::channel();
+        let _h = start(move |e| drop(tx.send(e)), state, git.clone(), CaptureConfig::default()).unwrap();
+        // The fixture's own writes may still be arriving.
+        std::thread::sleep(Duration::from_millis(3000));
+        while rx.try_recv().is_ok() {}
+        std::fs::read(tmp.path().join("a.txt")).unwrap();
+        let event = rx.recv_timeout(Duration::from_millis(1500));
+        assert!(event.is_err(), "reading a file reported as a change: {event:?}");
     }
 
     #[test]

@@ -9,6 +9,8 @@ Open a local repository with the folder button. EasyDiff reopens the last reposi
 
 Use the **+** next to a changed line to comment. Drag from it to pick a range, or use the file header to leave a file comment. The **Review** panel collects comments and lets you copy them as Markdown. Search with **⌘F** and open settings with **⌘,**.
 
+On Linux, use **Ctrl** instead of **⌘**.
+
 | Shortcut | Action |
 | --- | --- |
 | `n` / `p` | Next or previous file |
@@ -26,6 +28,17 @@ mkdir -p "$(dirname "$checkpoint")"
 printf '%s\n' 'Ready to review' > "$checkpoint"
 ```
 
-Use the microphone button in a comment box for on-device dictation. On first use, allow microphone and speech recognition permissions. If your language has no on-device model, you can type your comment.
+On macOS, use the microphone button in a comment box for on-device dictation. On first use, allow microphone and speech recognition permissions. If your language has no on-device model, you can type your comment.
 
 EasyDiff shows unified diffs. Large or binary files may show a placeholder.
+
+## Large repositories on Linux
+
+Linux limits how many folders a program can watch. If changes stop appearing on their own in a very large repository, raise the limit:
+
+```sh
+echo fs.inotify.max_user_watches=1048576 | sudo tee /etc/sysctl.d/60-easydiff.conf
+sudo sysctl --system
+```
+
+Then restart EasyDiff.

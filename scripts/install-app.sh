@@ -3,12 +3,45 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-bun run tauri build --bundles app -- --locked
-
 target_dir="${CARGO_TARGET_DIR:-$PWD/src-tauri/target}"
 if [[ "$target_dir" != /* ]]; then
   target_dir="$PWD/src-tauri/$target_dir"
 fi
+
+# Linux: install for the current user, so no root and no package format needed.
+if [[ "$(uname -s)" == Linux ]]; then
+  bun run tauri build --no-bundle -- --locked
+
+  data="${XDG_DATA_HOME:-$HOME/.local/share}"
+  bin="$HOME/.local/bin/easydiff"
+  icon="$data/icons/hicolor/128x128/apps/easydiff.png"
+  # Named after the binary, so Wayland and X11 both match the window to its icon.
+  entry="$data/applications/easydiff.desktop"
+  install -Dm644 src-tauri/icons/128x128.png "$icon"
+  # Rename into place: a running copy keeps its old file until it quits.
+  install -Dm755 "$target_dir/release/EasyDiff" "$bin.new"
+  mv -f "$bin.new" "$bin"
+  mkdir -p "$(dirname "$entry")"
+  cat > "$entry" <<EOF
+[Desktop Entry]
+Type=Application
+Name=EasyDiff
+Comment=Review code changes made by AI coding agents
+Exec="$bin"
+Icon=$icon
+Terminal=false
+Categories=Development;
+StartupWMClass=Easydiff
+EOF
+  printf 'Installed %s\n' "$bin"
+  if pgrep -u "$(id -u)" -x easydiff >/dev/null; then
+    printf 'Restart EasyDiff to use the new version.\n'
+  fi
+  exit
+fi
+
+bun run tauri build --bundles app -- --locked
+
 app="$target_dir/release/bundle/macos/EasyDiff.app"
 dest="/Applications/EasyDiff.app"
 staging="$(mktemp -d /Applications/.easydiff-install.XXXXXX)"

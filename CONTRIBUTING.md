@@ -2,9 +2,9 @@
 
 EasyDiff is maintained by its author. Bugs and suggestions are welcome through this repository's issues. The project does not accept unsolicited pull requests.
 
-For a useful bug report, include the EasyDiff version, macOS version, what you expected, and steps to reproduce it with sample data. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+For a useful bug report, include the EasyDiff version, your operating system and its version, what you expected, and steps to reproduce it with sample data. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
-For local development, follow the [prerequisites](README.md#install-on-macos), then run:
+For local development, follow the [prerequisites](README.md#install), then run:
 
 ```sh
 bun install --frozen-lockfile

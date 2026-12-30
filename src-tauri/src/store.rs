@@ -1,5 +1,6 @@
 //! JSON persistence in the app data dir
-//! (`~/Library/Application Support/dev.easydiff.app/` on macOS):
+//! (`~/Library/Application Support/dev.easydiff.app/` on macOS,
+//! `~/.local/share/dev.easydiff.app/` on Linux):
 //! `settings.json` (user-editable, see settings.rs), `state.json` (app
 //! state such as the last repo), `snapshots.json`, `approvals.json`,
 //! `comments.json`.

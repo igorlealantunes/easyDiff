@@ -1,6 +1,6 @@
 # EasyDiff
 
-AI agents can write code faster than you can review it. EasyDiff is a fast, lightweight macOS app with a clean interface for reviewing local Git changes, even in large codebases. Work through changes one step at a time to keep the details manageable, understand what you ship, and avoid the vibe coding trap.
+AI agents can write code faster than you can review it. EasyDiff is a fast, lightweight macOS and Linux app with a clean interface for reviewing local Git changes, even in large codebases. Work through changes one step at a time to keep the details manageable, understand what you ship, and avoid the vibe coding trap.
 
 ## Suggested workflow
 
@@ -8,7 +8,7 @@ When an agent makes changes over several passes, it’s easy to lose track of wh
 
 1. Make a change with an AI agent, such as Claude Code.
 2. Use **Uncommitted** for small or one-off changes, or **Steps** to review larger changes one step at a time.
-3. Read the diff and leave comments by typing or using built-in voice dictation. Use **Copy review** to copy them all at once.
+3. Read the diff and leave comments by typing or, on macOS, using built-in voice dictation. Use **Copy review** to copy them all at once.
 4. Paste the review back into your AI agent and repeat until the code looks right.
 
 ## Built for large codebases
@@ -28,9 +28,20 @@ Three runs per diff size on an Apple M5 Pro using a 2.04-million-line benchmark 
 | 100,000 | 1,000 | 2.23 s | 0.002 cores / 465 MiB | 0.63 cores / 701 MiB | 805 MiB |
 | 200,000 | 2,000 | 2.13 s | 0.002 cores / 669 MiB | 1.00 core / 881 MiB | 979 MiB |
 
-## Install on macOS
+## Install
 
-Requires macOS 13+, Git 2.42+, Command Line Tools, Bun 1.4.5+, and Rust via `rustup`.
+You need Git 2.42+, Bun 1.4.5+, and Rust via `rustup`, plus:
+
+- **macOS 13+:** Command Line Tools.
+- **Linux:** a C compiler and the WebKitGTK 4.1 development libraries. On Debian 13+ or Ubuntu 24.04+:
+
+  ```sh
+  sudo apt install build-essential curl libwebkit2gtk-4.1-dev librsvg2-dev libssl-dev libxdo-dev
+  ```
+
+  Other distributions: see [Tauri’s package list](https://v2.tauri.app/start/prerequisites/#linux).
+
+Then, on either system:
 
 ```sh
 git clone https://github.com/igorlealantunes/easyDiff.git
@@ -39,7 +50,9 @@ bun install --frozen-lockfile
 bun run install-app
 ```
 
-Open **EasyDiff** from Spotlight, then choose a repository. Use **Uncommitted**, **Staged**, or **Branch** to review changes, or select a step from the timeline.
+Open **EasyDiff** from Spotlight or your app launcher, then choose a repository. Use **Uncommitted**, **Staged**, or **Branch** to review changes, or select a step from the timeline.
+
+Linux support is new. Voice dictation is only available on macOS.
 
 ## Update
 
@@ -51,6 +64,6 @@ bun install --frozen-lockfile
 bun run install-app
 ```
 
-The installer replaces the app in `/Applications`. Your settings, review comments, and session data stay on your Mac.
+The installer replaces the app in `/Applications` on macOS, or in `~/.local/bin` on Linux. Your settings, review comments, and session data stay on your computer.
 
 [Usage](docs/usage.md) · [Privacy](docs/privacy.md) · [Development](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
