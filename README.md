@@ -11,6 +11,39 @@ When an agent makes changes over several passes, it’s easy to lose track of wh
 3. Read the diff and leave comments by typing or, on macOS, using built-in voice dictation. Use **Copy review** to copy them all at once.
 4. Paste the review back into your AI agent and repeat until the code looks right.
 
+## Languages
+
+EasyDiff highlights over 170 languages and file formats. These also come with filters by role:
+
+| Language | Filters include |
+| --- | --- |
+| JavaScript, TypeScript | Routes, components, hooks, tests |
+| Python | Migrations, models, routes, tests |
+| PHP | Migrations, models, controllers, tests |
+| Ruby | Migrations, models, controllers, tests |
+| Go | Handlers, models, commands, tests |
+| Rust | Binaries, examples, tests |
+| Java, Kotlin, C# | Controllers, services, models, tests |
+| C, C++ | Headers, tests |
+| Swift | Views, models, tests |
+| Dart | Widgets, models, tests |
+
+To add another, open settings (**⌘,** on macOS, **Ctrl+,** on Linux) and add its extensions and path patterns:
+
+```json
+{
+  "extension_groups": {
+    "Elixir": ["ex", "exs"]
+  },
+  "subgroups": {
+    "Elixir": {
+      "LiveViews": ["**/live/**"],
+      "Tests": ["*_test.exs"]
+    }
+  }
+}
+```
+
 ## Built for large codebases
 
 - **Rust and Tauri** keep repository work off the UI thread. EasyDiff reuses Git processes and caches working trees to avoid repeating work, while Tauri uses the system webview.
