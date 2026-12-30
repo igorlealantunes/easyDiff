@@ -66,4 +66,8 @@ bun run install-app
 
 The installer replaces the app in `/Applications` on macOS, or in `~/.local/bin` on Linux. Your settings, review comments, and session data stay on your computer.
 
+## Support
+
+EasyDiff is free and open source. If it helps you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/igorlealantunes).
+
 [Usage](docs/usage.md) · [Privacy](docs/privacy.md) · [Development](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
