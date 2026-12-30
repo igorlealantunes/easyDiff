@@ -70,4 +70,15 @@ The installer replaces the app in `/Applications` on macOS, or in `~/.local/bin`
 
 EasyDiff is free and open source. If it helps you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/igorlealantunes).
 
+## Acknowledgments
+
+Thanks to the maintainers of the open source projects EasyDiff builds on.
+
+- The desktop app, folder picker, and clipboard use [Tauri](https://tauri.app/) and its [plugin workspace](https://github.com/tauri-apps/plugins-workspace).
+- Diff rendering and syntax highlighting use [Pierre Diffs and Highlights](https://github.com/pierrecomputer/pierre).
+- The JSON settings editor uses [CodeMirror](https://codemirror.net/) and [Lezer](https://lezer.codemirror.net/).
+- The interface uses [React](https://react.dev/), [Zustand](https://github.com/pmndrs/zustand), [Tailwind CSS](https://tailwindcss.com/), and [Lucide](https://lucide.dev/).
+- File watching and macOS dictation use [Notify](https://github.com/notify-rs/notify) and [objc2](https://github.com/madsmtm/objc2). The Rust backend also uses [Serde](https://serde.rs/), [serde_json](https://github.com/serde-rs/json), [IndexMap](https://github.com/indexmap-rs/indexmap), [anyhow](https://github.com/dtolnay/anyhow), and [tempfile](https://github.com/Stebalien/tempfile).
+- The frontend build uses [Vite](https://vite.dev/), its [React plugin](https://github.com/vitejs/vite-plugin-react), [TypeScript](https://www.typescriptlang.org/), and types from [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped).
+
 [Usage](docs/usage.md) · [Privacy](docs/privacy.md) · [Development](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
